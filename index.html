@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart To-Do List</title>
+  <link rel="stylesheet" href="todo.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="app-title">Smart To-Do List</h1>
+      <p class="app-subtitle">Organise your day with simple tasks and filters.</p>
+    </header>
+
+    <main class="main">
+      <!-- New Task Form -->
+      <section class="new-task-section">
+        <form class="new-task-form" id="new-task-form">
+          <div class="field-group">
+            <label for="task-title" class="visually-hidden">Task title</label>
+            <input
+              type="text"
+              id="task-title"
+              class="input"
+              placeholder="What do you need to do?"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="task-category" class="visually-hidden">Category</label>
+            <select id="task-category" class="select">
+              <option value="">No category</option>
+              <option value="Work">Work</option>
+              <option value="Personal">Personal</option>
+              <option value="Study">Study</option>
+              <option value="Errand">Errand</option>
+            </select>
+          </div>
+
+          <button type="submit" id= "add-task-button" class="btn primary-btn">Add Task</button>
+        </form>
+      </section>
+
+      <!-- Filters + Counter -->
+      <section class="toolbar">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <div class="task-count" id="task-count">
+          0 tasks left
+        </div>
+      </section>
+
+      <!-- Task List -->
+      <section class="task-list-section">
+        <ul class="task-list" id="task-list">
+            <!-- <li class="checked">task 1</li>
+            <li>task 2</li>
+            <li>task 3</li> -->
+        </ul>
+        <p class="empty-state" id="empty-state">
+          No tasks yet. Add your first one above.
+        </p>
+      </section>
+
+      <!-- Footer Actions -->
+      <section class="footer-actions">
+        <button class="btn ghost-btn" id="clear-completed-btn">
+          Clear completed
+        </button>
+      </section>
+    </main>
+  </div>
+
+  <script src="todo.js"></script>
+</body>
+</html>
